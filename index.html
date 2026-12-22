@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Axo y los Soles de Jade</title>
+<meta name="claude:search" content="A 3D platformer demo in the browser starring a pink axolotl and its bubble companion. Run, triple jump, ground pound, swim and dive, and throw the bubble to take control of frogs and beetles while hunting five jade suns across a canal world of islands, a stepped pyramid and floating gardens, then go down a jade tube to fight a giant obsidian beetle boss over lava. Similar in spirit to 3D collect-a-thon platform games.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="hud">
+  <div class="pill" id="suns" aria-label="Soles de jade"></div>
+  <div class="pill"><svg width="20" height="20" viewBox="0 0 20 20"><ellipse cx="10" cy="10" rx="8" ry="9" fill="#ffc83d" stroke="#a86b00" stroke-width="2"/><path d="M6 8q4 4 8 0" fill="none" stroke="#a86b00" stroke-width="1.6"/></svg><span id="sc">0</span></div>
+  <div class="pill" id="hp" aria-label="Salud"></div>
+  <div class="pill" id="energy" style="display:none" aria-label="Energía de vuelo"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M3 12C5 5 11 4 11 11 11 4 17 5 19 12 16 10 13 12 11 16 9 12 6 10 3 12Z" fill="#e8f6ff" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg><div class="ebar"><i id="energyFill"></i></div></div>
+  <div class="pill" id="tide" style="display:none"><svg id="tideArrow" width="22" height="22" viewBox="0 0 22 22"><path d="M11 2 18 11h-4.5v9h-5v-9H4Z" fill="#7fe0d0" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg><span id="tideTxt">Marea</span></div>
+</div>
+<div class="pill" id="timer" aria-label="Tiempo"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="11" r="7.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M10 6.5V11l3 2M8 1.5h4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><span id="timerTxt">0 s</span></div>
+<div id="toast"></div>
+<div id="fade"></div>
+<div id="boss">Rey Escarabajo de Obsidiana <i></i><i></i><i></i></div>
+<div id="help">
+  <b>WASD</b> moverse · <b>Espacio</b> saltar (encadena 3 para el triple) · <b>Shift</b> golpe en picada / bucear<br>
+  <b>E</b> o <b>clic</b> lanzar a Burbu · <b>Q</b> soltar captura · <b>Ratón</b> cámara · <b>H</b> ocultar ayuda
+</div>
+<div id="start" class="ov">
+  <div class="card">
+    <h1>Axo <span>y los Soles de Jade</span></h1>
+    <p>Los canales perdieron sus cinco soles de jade. Ayuda a Axo el ajolote y a Burbu, su amiga burbuja, a traerlos de vuelta.</p>
+    <div class="keys">
+      <b>WASD</b><span>Moverse (las flechas giran la cámara)</span>
+      <b>Espacio</b><span>Saltar. Encadena tres para un salto triple</span>
+      <b>Shift</b><span>Golpe en picada en el aire · bucear en el agua</span>
+      <b>E / clic</b><span>Lanzar a Burbu. Si golpea a una criatura la controlas, o rebota encima de Burbu</span>
+      <b>Q</b><span>Soltar a la criatura capturada</span>
+      <b>Ratón</b><span>Mirar alrededor · rueda para acercar</span>
+    </div>
+    <button id="play">Jugar</button>
+    <small>Demo de prueba de concepto · un mundo</small>
+  </div>
+</div>
+<div id="win" class="ov hide">
+  <div class="card">
+    <h1>¡Los canales <span>están a salvo!</span></h1>
+    <p id="winTxt"></p>
+    <button id="more">Seguir explorando</button>
+  </div>
+</div>
+<div id="touch">
+  <div id="joy"><div id="knob"></div></div>
+  <div class="b" data-k="Space" style="right:18px;bottom:96px">SALTO</div>
+  <div class="b" data-k="KeyE" style="right:96px;bottom:40px">BURBU</div>
+  <div class="b" data-k="ShiftLeft" style="right:18px;bottom:18px">PICADA</div>
+  <div class="b" data-k="KeyQ" style="right:96px;bottom:118px">SOLTAR</div>
+</div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
